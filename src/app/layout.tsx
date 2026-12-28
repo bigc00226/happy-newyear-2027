@@ -1,0 +1,81 @@
+import type { Metadata, Viewport } from "next";
+import { Bodoni_Moda, Zen_Kaku_Gothic_New, Zen_Old_Mincho } from "next/font/google";
+import { siteConfig } from "@/data/site";
+import "./globals.css";
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
+
+// 日本語フォントは文字範囲ごとに分割配信されるため、プリロードはしない
+const mincho = Zen_Old_Mincho({
+  weight: ["400", "600"],
+  variable: "--font-zen-mincho",
+  display: "swap",
+  preload: false,
+});
+
+const gothic = Zen_Kaku_Gothic_New({
+  weight: ["400", "500"],
+  variable: "--font-zen-gothic",
+  display: "swap",
+  preload: false,
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name, url: siteConfig.links.profile }],
+  creator: siteConfig.name,
+  keywords: [
+    "Webサイト制作",
+    "Webシステム開発",
+    "AI開発",
+    "モバイルアプリ開発",
+    "Next.js",
+    "フリーランスエンジニア",
+    "CrowdWorks",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    url: "/",
+    siteName: `${siteConfig.name} | New Year 2027`,
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#071426",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      lang="ja"
+      data-scene="night"
+      suppressHydrationWarning
+      className={`${bodoni.variable} ${mincho.variable} ${gothic.variable}`}
+    >
+      <body>
+        <noscript>
+          <style>{`[data-reveal],[data-stage]{opacity:1!important;transform:none!important}[data-stage]{position:static!important}[data-pin]{height:auto!important}[data-pin-frame]{position:static!important;height:auto!important;overflow:visible!important}`}</style>
+        </noscript>
+        {children}
+      </body>
+    </html>
+  );
+}
