@@ -19,6 +19,7 @@ npm run lint
 | 公開URL | 環境変数 `NEXT_PUBLIC_SITE_URL`。Vercel では未設定でも自動で解決されます |
 | 表示名・リンク・SEO文言 | `src/data/site.ts` |
 | 制作実績 | `src/data/projects.ts` の `projects` に追加。画像は `public/works/` へ |
+| Apple-Works の件数 | `src/data/projects.ts` の `showcase`。サイト側の本数が増えたら `asOf` の日付と一緒に更新 |
 
 環境変数の見本は `.env.example` にあります。変更後は再ビルドが必要です。
 

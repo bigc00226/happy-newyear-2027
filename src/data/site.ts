@@ -15,10 +15,13 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   title: "謹賀新年 2027 | 新しい年。新しい挑戦。新しい可能性。",
   description:
-    "2027年 新年のご挨拶。CrowdWorksエンジニア部門第2位の活動実績と、Webサイト制作・Webシステム開発・AI開発・モバイルアプリ開発のご紹介。新しい挑戦を、一緒に始めませんか。",
+    "2027年 新年のご挨拶。CrowdWorksエンジニア部門第2位の活動実績と、Webサイト制作・Webシステム開発・AI開発・モバイルアプリ開発の制作実績をご紹介します。新しい挑戦を、一緒に始めませんか。",
   links: {
     works: "https://apple-works.vercel.app/",
-    profile: "https://loveapple-portfolio.vercel.app/works",
+    portfolio: "https://loveapple-portfolio.vercel.app/works",
+    /** CrowdWorks の公開プロフィールとランキング */
+    profile: "https://crowdworks.jp/public/employees/7102715",
+    ranking: "https://crowdworks.jp/public/employees/7102715/ranking",
     /**
      * お問い合わせ先。未設定(null)の間、相談ボタンは「準備中」として無効表示されます。
      * .env.local の NEXT_PUBLIC_CONTACT_URL か、この値を直接書き換えてください。
@@ -32,6 +35,5 @@ export const navigation = [
   { href: "#greeting", label: "ご挨拶" },
   { href: "#achievements", label: "実績" },
   { href: "#challenge", label: "挑戦" },
-  { href: "#services", label: "サービス" },
   { href: "#works", label: "制作実績" },
 ] as const;

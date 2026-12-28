@@ -1,3 +1,4 @@
+import { CrowdWorksPanel } from "@/components/ui/CrowdWorksPanel";
 import { GlassExhibit } from "@/components/ui/GlassExhibit";
 import { RankMedal } from "@/components/ui/RankMedal";
 import { Reveal } from "@/components/ui/Reveal";
@@ -63,8 +64,9 @@ export function Achievements() {
           })}
         </ol>
 
-        <Reveal>
-          <p className="mt-8 text-sm leading-relaxed text-ice/75">
+        <Reveal className="mt-6 lg:mt-8">
+          <CrowdWorksPanel />
+          <p className="mt-6 text-sm leading-relaxed text-ice/75">
             CrowdWorks内のランキングに基づく実績です。メダルは当サイトのために制作したイメージです。
           </p>
         </Reveal>

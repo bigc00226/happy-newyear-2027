@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useScroll, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
+import { ArrowUpRight } from "lucide-react";
 import { WinterScene } from "@/components/scene/WinterScene";
 import { AvatarBadge } from "@/components/avatar/AvatarBadge";
 import { ActionLink, ContactAction } from "@/components/ui/ActionLink";
@@ -53,18 +54,21 @@ export function Closing() {
           <ActionLink href={siteConfig.links.works} variant="gold">
             制作実績を見る
           </ActionLink>
-          <ActionLink href={siteConfig.links.profile}>プロフィールを見る</ActionLink>
+          <ActionLink href={siteConfig.links.profile}>CrowdWorksプロフィールを見る</ActionLink>
           <ContactAction />
         </Reveal>
         <Reveal delay={0.25} className="mt-8 flex justify-center">
-          <p className="sender-note">
+          <a href={siteConfig.links.ranking} target="_blank" rel="noopener noreferrer" className="sender-note">
             <AvatarBadge className="size-15" />
             <span>
-              CrowdWorksでは、
-              <br className="sm:hidden" />
-              このアイコンが目印です。
+              CrowdWorksでは、このアイコンが目印です。
+              <span className="sender-note__link">
+                ランキングを確認する
+                <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.6} />
+                <span className="sr-only">(新しいタブで開きます)</span>
+              </span>
             </span>
-          </p>
+          </a>
         </Reveal>
       </div>
     </section>

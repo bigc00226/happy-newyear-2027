@@ -9,7 +9,6 @@ import { Greeting } from "@/components/sections/Greeting";
 import { Hero } from "@/components/sections/Hero";
 import { Overture } from "@/components/sections/Overture";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { Services } from "@/components/sections/Services";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { siteConfig } from "@/data/site";
 
@@ -19,7 +18,7 @@ const structuredData = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  sameAs: [siteConfig.links.works, siteConfig.links.profile],
+  sameAs: [siteConfig.links.works, siteConfig.links.portfolio, siteConfig.links.profile],
   knowsAbout: ["Webサイト制作", "Webシステム開発", "AI開発", "モバイルアプリ開発"],
 };
 
@@ -43,7 +42,6 @@ export default function Home() {
         </Overture>
         <Achievements />
         <Challenge />
-        <Services />
         <Portfolio />
         <Closing />
       </main>
