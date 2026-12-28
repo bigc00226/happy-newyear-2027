@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useScroll, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
 import { WinterScene } from "@/components/scene/WinterScene";
+import { AvatarBadge } from "@/components/avatar/AvatarBadge";
 import { ActionLink, ContactAction } from "@/components/ui/ActionLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/data/site";
@@ -21,7 +22,7 @@ export function Closing() {
       id="contact"
       data-mood="dawn"
       aria-labelledby="contact-title"
-      className="relative min-h-[136svh]"
+      className="relative min-h-[148svh]"
     >
       <div className="absolute inset-0 -z-20">
         <m.div className="sticky top-0 h-svh overflow-hidden" style={{ opacity }}>
@@ -54,6 +55,16 @@ export function Closing() {
           </ActionLink>
           <ActionLink href={siteConfig.links.profile}>プロフィールを見る</ActionLink>
           <ContactAction />
+        </Reveal>
+        <Reveal delay={0.25} className="mt-8 flex justify-center">
+          <p className="sender-note">
+            <AvatarBadge className="size-15" />
+            <span>
+              CrowdWorksでは、
+              <br className="sm:hidden" />
+              このアイコンが目印です。
+            </span>
+          </p>
         </Reveal>
       </div>
     </section>

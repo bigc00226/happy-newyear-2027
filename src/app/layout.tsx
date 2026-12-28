@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Zen_Kaku_Gothic_New, Zen_Old_Mincho } from "next/font/google";
 import { siteConfig } from "@/data/site";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
@@ -22,6 +23,15 @@ const mincho = Zen_Old_Mincho({
 const gothic = Zen_Kaku_Gothic_New({
   weight: ["400", "500"],
   variable: "--font-zen-gothic",
+  display: "swap",
+  preload: false,
+});
+
+// アバターの文字専用。必要な文字だけを抜き出した軽量版 (SIL OFL 1.1)
+const maru = localFont({
+  src: "./fonts/zen-maru-gothic-subset.woff2",
+  weight: "900",
+  variable: "--font-zen-maru",
   display: "swap",
   preload: false,
 });
@@ -68,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="ja"
       data-scene="night"
       suppressHydrationWarning
-      className={`${bodoni.variable} ${mincho.variable} ${gothic.variable}`}
+      className={`${bodoni.variable} ${mincho.variable} ${gothic.variable} ${maru.variable}`}
     >
       <body>
         <noscript>
