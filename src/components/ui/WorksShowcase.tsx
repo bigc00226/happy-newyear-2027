@@ -1,7 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
 import { showcase } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { ActionLink } from "./ActionLink";
+import { BrowserFrame } from "./BrowserFrame";
 import { CountUp } from "./CountUp";
 import { ProjectImage } from "./ProjectImage";
 import { Reveal } from "./Reveal";
@@ -13,24 +13,14 @@ export function WorksShowcase() {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <Reveal className="lg:col-span-7">
-        <a
-          href={siteConfig.links.works}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="browser-frame"
-          aria-label={`${showcase.title} を開く(新しいタブで開きます)`}
-        >
-          <span aria-hidden className="browser-frame__bar">
-            <span className="browser-frame__address">{new URL(siteConfig.links.works).host}</span>
-            <ArrowUpRight className="size-4" strokeWidth={1.6} />
-          </span>
+        <BrowserFrame href={siteConfig.links.works} label={`${showcase.title} を開く`}>
           <span className="theme-dark block">
             <ProjectImage image={showcase.image} sizes={SIZES} />
           </span>
           <span className="theme-light block">
             <ProjectImage image={showcase.imageLight} sizes={SIZES} />
           </span>
-        </a>
+        </BrowserFrame>
       </Reveal>
 
       <Reveal delay={0.12} className="lg:col-span-5">

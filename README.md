@@ -15,7 +15,8 @@ npm run lint
 
 | 内容 | 場所 |
 | --- | --- |
-| お問い合わせ先 | 環境変数 `NEXT_PUBLIC_CONTACT_URL`(URL または `mailto:`)。未設定の間、相談ボタンは「準備中」になります |
+| 相談の窓口 | `src/data/site.ts` の `links.profile`(クラウドワークスのプロフィール) |
+| 相談の手順 | `src/data/consultation.ts`。画面写真は `public/contact/` へ。枠で囲むボタンの位置も同じファイルで指定します |
 | 公開URL | 環境変数 `NEXT_PUBLIC_SITE_URL`。Vercel では未設定でも自動で解決されます |
 | 表示名・リンク・SEO文言 | `src/data/site.ts` |
 | 最初に見せる配色 | `src/data/site.ts` の `defaultTheme`。`"light"`(朝。現在の設定)か `"dark"`(夜)。訪問者がヘッダーのスイッチで選んだ配色は、その端末に保存され優先されます |

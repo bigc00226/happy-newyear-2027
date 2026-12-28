@@ -23,15 +23,9 @@ export const siteConfig = {
   defaultTheme: "light" as Theme,
   links: {
     works: "https://apple-works.vercel.app/",
-    /** CrowdWorks の公開プロフィールとランキング */
+    /** クラウドワークスの公開プロフィール(相談の窓口を兼ねる)とランキング */
     profile: "https://crowdworks.jp/public/employees/7102715",
     ranking: "https://crowdworks.jp/public/employees/7102715/ranking",
-    /**
-     * お問い合わせ先。未設定(null)の間、相談ボタンは「準備中」として無効表示されます。
-     * .env.local の NEXT_PUBLIC_CONTACT_URL か、この値を直接書き換えてください。
-     * 例: "https://example.com/contact" / "mailto:you@example.com"
-     */
-    contact: process.env.NEXT_PUBLIC_CONTACT_URL || (null as string | null),
   },
 } as const;
 
