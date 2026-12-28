@@ -17,7 +17,9 @@ export function Achievements() {
           id="achievements-title"
           title={
             <>
-              One Year. Countless Challenges. <em className="gold-text">Real Achievements.</em>
+              <span className="inline-block">一年。</span>
+              <span className="inline-block">数えきれない挑戦。</span>
+              <em className="gold-text inline-block not-italic">確かな成果。</em>
             </>
           }
           subtitle="CrowdWorksで積み重ねてきた、一年間の挑戦と成果。"

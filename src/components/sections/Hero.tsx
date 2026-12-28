@@ -1,23 +1,15 @@
-const LINES = ["HAPPY", "NEW YEAR"] as const;
+const GREETING = "謹賀新年";
 
 export function Hero() {
   return (
     <section data-mood="night" aria-labelledby="hero-title" className="hero">
       <div className="hero__content">
-        <h1 id="hero-title" lang="en">
-          <span className="sr-only">HAPPY NEW YEAR 2027</span>
+        <h1 id="hero-title">
+          <span className="sr-only">謹賀新年 2027</span>
           <span aria-hidden className="hero__greeting">
-            {LINES.map((line, lineIndex) => (
-              <span key={line} className="hero__line">
-                {Array.from(line, (letter, index) => (
-                  <span
-                    key={index}
-                    className="hero__letter"
-                    style={{ animationDelay: `${0.5 + (lineIndex * 5 + index) * 0.09}s` }}
-                  >
-                    {letter === " " ? "\u00a0" : letter}
-                  </span>
-                ))}
+            {Array.from(GREETING, (letter, index) => (
+              <span key={index} className="hero__letter" style={{ animationDelay: `${0.5 + index * 0.28}s` }}>
+                {letter}
               </span>
             ))}
           </span>
@@ -32,10 +24,10 @@ export function Hero() {
             </span>
           </span>
         </h1>
-        <p lang="en" className="hero__tagline">
-          <span className="inline-block">A New Year.</span>{" "}
-          <span className="inline-block">A New Challenge.</span>{" "}
-          <span className="inline-block">A New Possibility.</span>
+        <p className="hero__tagline">
+          <span className="inline-block">新しい年。</span>
+          <span className="inline-block">新しい挑戦。</span>
+          <span className="inline-block">新しい可能性。</span>
         </p>
         <p className="hero__message">
           <span className="block">新しい一年が、皆様にとって</span>

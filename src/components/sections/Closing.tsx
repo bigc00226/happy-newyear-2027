@@ -31,8 +31,10 @@ export function Closing() {
       <div aria-hidden className="closing__veil" />
       <div className="shell relative pt-[clamp(8rem,20svh,13rem)] pb-[56svh] text-center">
         <Reveal>
-          <h2 id="contact-title" lang="en" className="display-heading mx-auto max-w-5xl">
-            Let&rsquo;s Create Something Extraordinary Together.
+          <h2 id="contact-title" className="display-heading mx-auto max-w-5xl">
+            <span className="inline-block">ともに、</span>
+            <span className="inline-block">特別なものを</span>
+            <span className="inline-block">創りましょう。</span>
           </h2>
         </Reveal>
         <Reveal delay={0.1}>

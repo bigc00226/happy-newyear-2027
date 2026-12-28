@@ -13,7 +13,7 @@ export const siteConfig = {
   name: "Love Apple",
   role: "システム & AI エンジニア",
   url: resolveSiteUrl(),
-  title: "HAPPY NEW YEAR 2027 | A New Year. A New Challenge. A New Possibility.",
+  title: "謹賀新年 2027 | 新しい年。新しい挑戦。新しい可能性。",
   description:
     "2027年 新年のご挨拶。CrowdWorksエンジニア部門第2位の活動実績と、Webサイト制作・Webシステム開発・AI開発・モバイルアプリ開発のご紹介。新しい挑戦を、一緒に始めませんか。",
   links: {

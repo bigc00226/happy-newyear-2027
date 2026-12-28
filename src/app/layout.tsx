@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ja_JP",
     url: "/",
-    siteName: `${siteConfig.name} | New Year 2027`,
+    siteName: `${siteConfig.name} | 新年のご挨拶 2027`,
     title: siteConfig.title,
     description: siteConfig.description,
   },

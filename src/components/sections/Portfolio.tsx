@@ -82,7 +82,7 @@ export function Portfolio() {
       <div className="shell">
         <SectionHeading
           id="works-title"
-          title="A Year of Creation."
+          title="つくり続けた一年。"
           subtitle="アイデアを形にし、課題を解決してきたプロジェクト。"
         />
 

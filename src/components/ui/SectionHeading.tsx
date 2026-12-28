@@ -10,7 +10,7 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, title, subtitle, className = "" }: SectionHeadingProps) {
   return (
     <Reveal className={className}>
-      <h2 id={id} lang="en" className="display-heading">
+      <h2 id={id} className="display-heading">
         {title}
       </h2>
       {subtitle && (

@@ -47,8 +47,9 @@ export function Challenge() {
       className="challenge"
     >
       <div data-pin-frame className="challenge__frame">
-        <h2 id="challenge-title" lang="en" className="display-heading challenge__heading">
-          But One Dream Remains.
+        <h2 id="challenge-title" className="display-heading challenge__heading">
+          <span className="inline-block">それでも、</span>
+          <span className="inline-block">夢がひとつ残っている。</span>
         </h2>
 
         <div className="challenge__number" role="img" aria-label="01 — まだ到達していない1位">
@@ -96,8 +97,8 @@ export function Challenge() {
           </Stage>
           <Stage progress={scrollYProgress} pinned={pinned} range={[0.76, 0.84]}>
             <p>2027年も、さらなる高みを目指して挑戦を続けます。</p>
-            <p lang="en" className="challenge__next">
-              NEXT CHALLENGE
+            <p className="challenge__next">
+              次なる挑戦へ
             </p>
           </Stage>
         </div>

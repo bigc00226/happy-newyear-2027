@@ -10,7 +10,7 @@ const START_RANK = 99;
  * 順位のメダル。数字は大きい順位から実際の順位へと「登って」いく。
  * 1から数え上げると途中で実際より上の順位が表示されるため、必ず下位側から止める。
  */
-export function RankMedal({ division, inscription, rank }: Rank) {
+export function RankMedal({ division, rank }: Rank) {
   const ref = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -49,7 +49,7 @@ export function RankMedal({ division, inscription, rank }: Rank) {
           <circle cx="100" cy="100" r="62" className="medal__ring" />
           <text>
             <textPath href={`#${pathId}`} textLength="446" lengthAdjust="spacing">
-              {`${inscription} ✦ ${inscription} ✦ `}
+              {`${division} ✦ `.repeat(3)}
             </textPath>
           </text>
         </svg>

@@ -68,11 +68,11 @@
   }
 
   .display-heading {
-    font-family: var(--font-display);
-    font-size: clamp(2.35rem, 1.35rem + 4.3vw, 5.4rem);
-    font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    font-family: var(--font-mincho);
+    font-size: clamp(1.95rem, 1.2rem + 3.2vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
     text-wrap: balance;
   }
 
@@ -375,18 +375,12 @@
   .hero__greeting {
     display: flex;
     justify-content: center;
-    gap: 0.42em;
-    font-family: var(--font-display);
-    font-size: min(6.1vw, 11.5svh, 8rem);
-    line-height: 1.05;
-    letter-spacing: 0.045em;
+    gap: 0.2em;
+    font-family: var(--font-mincho);
+    font-size: min(7.6vw, 13svh, 9.5rem);
+    font-weight: 600;
+    line-height: 1.15;
     text-shadow: 0 0 1.2em rgb(4 12 25 / 0.55);
-  }
-
-  .hero__line {
-    display: block;
-    margin-right: -0.045em;
-    white-space: nowrap;
   }
 
   .hero__letter {
@@ -437,9 +431,11 @@
 
   .hero__tagline {
     margin-top: 0.6rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.02rem, 0.8rem + 0.95vw, 1.65rem);
-    font-style: italic;
+    font-family: var(--font-mincho);
+    font-size: clamp(1.08rem, 0.85rem + 0.85vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 1.2em rgb(4 12 25 / 0.9), 0 0 0.35em rgb(4 12 25 / 0.5);
     color: var(--color-snow);
     opacity: 0;
     animation: rise-in 1.8s var(--ease-calm) 3.3s forwards;
@@ -490,9 +486,8 @@
 
   @media (max-width: 767px) {
     .hero__greeting {
-      flex-direction: column;
-      gap: 0;
-      font-size: min(14.6vw, 9.5svh);
+      gap: 0.12em;
+      font-size: min(20vw, 13svh);
     }
 
     .hero__year {
@@ -508,7 +503,7 @@
 
   @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
     .hero__greeting {
-      font-size: 9vw;
+      font-size: 13vw;
     }
 
     .hero__year {
@@ -632,8 +627,8 @@
     width: 100%;
     height: 100%;
     fill: #573a0d;
-    font-family: var(--font-display);
-    font-size: 10.5px;
+    font-family: var(--font-mincho);
+    font-size: 12px;
     font-weight: 600;
   }
 
@@ -690,7 +685,7 @@
   }
 
   .challenge__heading {
-    font-size: clamp(2rem, 1.3rem + 3vw, 4.2rem);
+    font-size: clamp(1.65rem, 1.1rem + 2.2vw, 3.3rem);
   }
 
   .challenge__number {
@@ -753,9 +748,10 @@
 
   .challenge__next {
     margin-right: -0.2em;
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.1rem + 3.2vw, 3.9rem);
-    line-height: 1.25;
+    font-family: var(--font-mincho);
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.35;
     letter-spacing: 0.2em;
     color: var(--color-gold-light);
   }

@@ -1,8 +1,6 @@
 export type Rank = {
   /** 部門名 */
   division: string;
-  /** メダルの外周に刻む英字 */
-  inscription: string;
   rank: number;
 };
 
@@ -15,7 +13,6 @@ export type Achievement = {
 
 const engineer: Rank = {
   division: "エンジニア部門",
-  inscription: "ENGINEER DIVISION",
   rank: 2,
 };
 
@@ -41,7 +38,7 @@ export const achievements: readonly Achievement[] = [
       "12月のランキングでは、エンジニア部門で第2位、デザイナー部門で第3位を獲得。",
     ranks: [
       engineer,
-      { division: "デザイナー部門", inscription: "DESIGNER DIVISION", rank: 3 },
+      { division: "デザイナー部門", rank: 3 },
     ],
   },
 ];

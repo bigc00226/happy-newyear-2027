@@ -10,19 +10,19 @@ export type Service = {
 export const services: readonly Service[] = [
   {
     id: "web",
-    title: "Web Development",
+    title: "Webサイト制作",
     lead: "目的に合った技術を選び、公開後も育てられるサイトに。",
     items: ["Next.js", "React", "WordPress", "Shopify", "EC-CUBE", "Wix", "STUDIO"],
   },
   {
     id: "system",
-    title: "Web System Development",
+    title: "Webシステム開発",
     lead: "日々の業務の流れを、そのまま使える仕組みに。",
     items: ["業務管理システム", "予約管理システム", "決済システム", "API連携", "データ管理・自動化"],
   },
   {
     id: "ai",
-    title: "AI Development",
+    title: "AI開発",
     lead: "AIを、試すだけで終わらせず、現場で動くものに。",
     items: [
       "AIチャットボット",
@@ -34,7 +34,7 @@ export const services: readonly Service[] = [
   },
   {
     id: "mobile",
-    title: "Mobile Application Development",
+    title: "モバイルアプリ開発",
     lead: "手のひらの上で、迷わず使える体験に。",
     items: ["モバイルアプリ", "Webアプリ", "外部サービス連携"],
   },

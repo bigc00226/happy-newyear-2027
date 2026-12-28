@@ -39,8 +39,9 @@ export function Header() {
   return (
     <header className={`site-header ${scrolled && !open ? "site-header--scrolled" : ""}`}>
       <div className="shell flex h-18 items-center justify-between">
-        <a href="#top" onClick={() => setOpen(false)} className="font-display text-xl tracking-wide text-snow">
-          <span lang="en">New Year 2027</span>
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-baseline gap-2.5 text-snow">
+          <span className="font-mincho text-lg font-semibold tracking-[0.12em]">謹賀新年</span>
+          <span className="font-display text-xl">2027</span>
         </a>
         <nav aria-label="メインナビゲーション" className="hidden lg:block">
           <ul className="flex items-center gap-9 text-sm">

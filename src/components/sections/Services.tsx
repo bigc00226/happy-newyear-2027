@@ -21,7 +21,7 @@ export function Services() {
       className="relative py-[clamp(7rem,14vw,12rem)]"
     >
       <div className="shell">
-        <SectionHeading id="services-title" title="Turning Ideas Into Reality." />
+        <SectionHeading id="services-title" title="アイデアを、現実に。" />
         <ul className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-6 md:grid-cols-2 lg:gap-8">
           {services.map((service, index) => {
             const Icon = ICONS[service.id];
@@ -30,8 +30,8 @@ export function Services() {
                 <Reveal delay={(index % 2) * 0.12} className="h-full">
                   <ServiceCard>
                     <ServiceArt id={service.id} />
-                    <h3 lang="en" className="mt-8 flex items-start gap-3 font-display text-[1.65rem] leading-tight text-snow">
-                      <Icon aria-hidden strokeWidth={1.25} className="mt-0.5 size-7 shrink-0 text-gold" />
+                    <h3 className="mt-8 flex items-center gap-3 font-mincho text-[1.55rem] leading-snug font-semibold text-snow">
+                      <Icon aria-hidden strokeWidth={1.25} className="size-7 shrink-0 text-gold" />
                       {service.title}
                     </h3>
                     <p className="mt-4 font-mincho text-[1.05rem] leading-relaxed text-ice">{service.lead}</p>

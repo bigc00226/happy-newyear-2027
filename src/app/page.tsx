@@ -20,7 +20,7 @@ const structuredData = {
   description: siteConfig.description,
   url: siteConfig.url,
   sameAs: [siteConfig.links.works, siteConfig.links.profile],
-  knowsAbout: ["Web Development", "Web System Development", "AI Development", "Mobile Application Development"],
+  knowsAbout: ["Webサイト制作", "Webシステム開発", "AI開発", "モバイルアプリ開発"],
 };
 
 export default function Home() {
