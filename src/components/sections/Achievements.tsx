@@ -42,13 +42,13 @@ export function Achievements() {
                   >
                     <div className={paired ? "max-lg:order-2 max-lg:text-center" : "order-2 mt-9 text-center"}>
                       <h3
-                        className={`font-mincho leading-snug font-semibold text-gold-light ${
+                        className={`font-mincho leading-snug font-semibold text-accent ${
                           paired ? "text-[clamp(1.5rem,1.2rem+1.4vw,2.35rem)]" : "text-[1.4rem]"
                         }`}
                       >
                         {achievement.title}
                       </h3>
-                      <p className="mx-auto mt-4 max-w-[27em] leading-loose text-ice lg:mx-0">
+                      <p className="mx-auto mt-4 max-w-[27em] leading-loose text-soft lg:mx-0">
                         {achievement.description}
                       </p>
                     </div>
@@ -66,7 +66,7 @@ export function Achievements() {
 
         <Reveal className="mt-6 lg:mt-8">
           <CrowdWorksPanel />
-          <p className="mt-6 text-sm leading-relaxed text-ice/75">
+          <p className="mt-6 text-sm leading-relaxed text-soft/75">
             CrowdWorks内のランキングに基づく実績です。メダルは当サイトのために制作したイメージです。
           </p>
         </Reveal>

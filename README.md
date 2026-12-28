@@ -18,6 +18,7 @@ npm run lint
 | お問い合わせ先 | 環境変数 `NEXT_PUBLIC_CONTACT_URL`(URL または `mailto:`)。未設定の間、相談ボタンは「準備中」になります |
 | 公開URL | 環境変数 `NEXT_PUBLIC_SITE_URL`。Vercel では未設定でも自動で解決されます |
 | 表示名・リンク・SEO文言 | `src/data/site.ts` |
+| 最初に見せる配色 | `src/data/site.ts` の `defaultTheme`。`"dark"`(夜)か `"light"`(朝)。訪問者がヘッダーのスイッチで選んだ配色は、その端末に保存され優先されます |
 | 制作実績 | `src/data/projects.ts` の `projects` に追加。画像は `public/works/` へ |
 | Apple-Works の件数 | `src/data/projects.ts` の `showcase`。サイト側の本数が増えたら `asOf` の日付と一緒に更新 |
 
@@ -34,8 +35,14 @@ src/
     scene/      夜 → 夜明けの風景(画像レイヤーの合成)
     sections/   ページの各セクション
     ui/         ボタン、メダル、カードなど
-public/scene/   風景の画像。`-night` と `-dawn` は同じ構図の光違い
+  lib/          配色の切り替え(theme.ts)
+public/scene/   風景の画像。`-night`・`-dawn`(暗い配色)と `-day`(明るい配色)は同じ構図の光違い
 ```
+
+## 配色について
+
+- 色は `src/app/globals.css` 冒頭の役割名(`ink` 文字、`soft` 補助文字、`accent` 金の文字、`page` 背景など)で指定しています。新しい部品にもこの名前を使うと、明暗の両方に自動で対応します。
+- 使っていない配色の風景画像は、切り替えるまで読み込みません。
 
 ## 演出について
 

@@ -59,8 +59,8 @@ export function RankMedal({ division, rank }: Rank) {
         <div className="medal__sheen" />
       </div>
       <figcaption className="mt-9 text-center">
-        <span className="block text-[0.95rem] text-ice">{division}</span>
-        <span className="mt-1 block font-mincho text-[2rem] leading-tight font-semibold text-snow">
+        <span className="block text-[0.95rem] text-soft">{division}</span>
+        <span className="mt-1 block font-mincho text-[2rem] leading-tight font-semibold text-ink">
           第{rank}位
         </span>
       </figcaption>

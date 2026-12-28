@@ -8,6 +8,13 @@
   --color-gold: #d8b56d;
   --color-gold-light: #f0d9a4;
   --color-vermilion: #c83d32;
+
+  /* 役割ごとの色。上の固定色と違い、配色(data-theme)によって値が変わる */
+  --color-page: #071426;
+  --color-ink: #ffffff;
+  --color-soft: #b9e7ff;
+  --color-accent: #f0d9a4;
+  --color-line: rgb(255 255 255 / 0.14);
 }
 
 @theme inline {
@@ -20,19 +27,78 @@
 :root {
   --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-ice: 6px;
+
+  /* 透明度を変えて使う色(R G B) */
+  --halo: 4 12 25;
+  --veil: 7 20 38;
+  --panel: 16 43 70;
+  --shade: 2 7 15;
+
+  /* 金の文字のグラデーション */
+  --gold-deep: #b98f45;
+  --gold-mid: #d8b56d;
+  --gold-pale: #f0d9a4;
+  --gold-glint: #fff6de;
+
+  /* ガラスの反射の強さ */
+  --glint: 0.13;
+  --scrollbar: #35577a;
+}
+
+/* 明るい配色(朝)。個別の調整は「明るい配色」の節にまとめている */
+[data-theme="light"] {
+  --color-page: #f3f9fe;
+  --color-ink: #0c2140;
+  --color-soft: #223857;
+  --color-accent: #7a5611;
+  --color-line: rgb(12 33 64 / 0.15);
+
+  --halo: 247 252 255;
+  --veil: 246 251 255;
+  --panel: 255 255 255;
+  --shade: 52 84 122;
+
+  --gold-deep: #77510d;
+  --gold-mid: #98691a;
+  --gold-pale: #b07f2a;
+  --gold-glint: #cf9f45;
+
+  --glint: 0.75;
+  --scrollbar: #9dbad3;
+}
+
+/* 配色ごとに出し分ける要素。レイヤーの外に置き、どのユーティリティよりも優先させる */
+html:not([data-theme="light"]) .theme-light,
+html[data-theme="light"] .theme-dark {
+  display: none;
+}
+
+/* 切り替えの直前だけ、もう一方の風景を見えないまま読み込ませる */
+html[data-warm] .scene :is(.theme-light, .theme-dark) {
+  display: block;
+}
+
+html[data-warm]:not([data-theme="light"]) .scene .theme-light,
+html[data-warm][data-theme="light"] .scene .theme-dark {
+  visibility: hidden;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-midnight);
-    scrollbar-color: #35577a var(--color-midnight);
+    background: var(--color-page);
+    color-scheme: dark;
+    scrollbar-color: var(--scrollbar) var(--color-page);
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
   }
 
   body {
     /* 背景・粒子(負のz-index)を、本文の後ろかつ html の前に閉じ込める */
     isolation: isolate;
-    color: var(--color-snow);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.75;
     line-break: strict;
@@ -54,7 +120,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold-light);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -78,16 +144,16 @@
   }
 
   .gold-text {
-    color: var(--color-gold);
+    color: var(--gold-mid);
     background-image: linear-gradient(
       105deg,
-      #b98f45 0%,
-      #f0d9a4 24%,
-      #d8b56d 42%,
-      #fff6de 52%,
-      #d8b56d 62%,
-      #f0d9a4 80%,
-      #b98f45 100%
+      var(--gold-deep) 0%,
+      var(--gold-pale) 24%,
+      var(--gold-mid) 42%,
+      var(--gold-glint) 52%,
+      var(--gold-mid) 62%,
+      var(--gold-pale) 80%,
+      var(--gold-deep) 100%
     );
     background-size: 220% 100%;
     background-position: 78% 0;
@@ -102,8 +168,8 @@
     z-index: 60;
     padding: 0.6rem 1.1rem;
     border-radius: var(--radius-ice);
-    background: var(--color-snow);
-    color: var(--color-midnight);
+    background: var(--color-ink);
+    color: var(--color-page);
     transform: translateY(-200%);
   }
 
@@ -290,14 +356,14 @@
   }
 
   .site-header--scrolled {
-    background: rgb(7 20 38 / 0.98);
+    background: rgb(var(--veil) / 0.98);
   }
 
   .nav-link {
     position: relative;
     display: block;
     padding-block: 0.6rem;
-    color: rgb(255 255 255 / 0.88);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
     transition: color 0.4s ease;
   }
 
@@ -313,7 +379,7 @@
   }
 
   .nav-link:hover {
-    color: var(--color-snow);
+    color: var(--color-ink);
   }
 
   .nav-link:hover::after {
@@ -322,7 +388,7 @@
   }
 
   .nav-link--gold {
-    color: var(--color-gold-light);
+    color: var(--color-accent);
   }
 
   .mobile-menu {
@@ -330,17 +396,17 @@
     inset: 4.5rem 0 0;
     overflow-y: auto;
     padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 3rem;
-    background: var(--color-midnight);
+    background: var(--color-page);
   }
 
   .site-header:has(.mobile-menu:not([hidden])) {
-    background: var(--color-midnight);
+    background: var(--color-page);
   }
 
   .mobile-menu a {
     display: block;
     padding-block: 1.05rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    border-bottom: 1px solid var(--color-line);
     font-family: var(--font-mincho);
     font-size: 1.35rem;
   }
@@ -364,8 +430,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(62% 44% at 50% 40%, rgb(4 12 25 / 0.6), transparent 100%),
-      radial-gradient(28rem 9rem at 50% 100%, rgb(4 12 25 / 0.88), transparent 100%);
+      radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%),
+      radial-gradient(28rem 9rem at 50% 100%, rgb(var(--halo) / 0.88), transparent 100%);
   }
 
   .hero__content {
@@ -381,7 +447,7 @@
     font-size: min(7.6vw, 13svh, 9.5rem);
     font-weight: 600;
     line-height: 1.15;
-    text-shadow: 0 0 1.2em rgb(4 12 25 / 0.55);
+    text-shadow: 0 0 1.2em rgb(var(--halo) / 0.55);
   }
 
   .hero__letter {
@@ -436,8 +502,7 @@
     font-size: clamp(1.08rem, 0.85rem + 0.85vw, 1.6rem);
     font-weight: 600;
     letter-spacing: 0.08em;
-    text-shadow: 0 0 1.2em rgb(4 12 25 / 0.9), 0 0 0.35em rgb(4 12 25 / 0.5);
-    color: var(--color-snow);
+    text-shadow: 0 0 1.2em rgb(var(--halo) / 0.9), 0 0 0.35em rgb(var(--halo) / 0.5);
     opacity: 0;
     animation: rise-in 1.8s var(--ease-calm) 3.3s forwards;
   }
@@ -448,7 +513,7 @@
     font-size: clamp(0.98rem, 0.9rem + 0.4vw, 1.25rem);
     font-weight: 600;
     line-height: 1.9;
-    text-shadow: 0 0 1.4em rgb(4 12 25 / 0.95), 0 0 0.4em rgb(4 12 25 / 0.6);
+    text-shadow: 0 0 1.4em rgb(var(--halo) / 0.95), 0 0 0.4em rgb(var(--halo) / 0.6);
     opacity: 0;
     animation: rise-in 1.8s var(--ease-calm) 3.8s forwards;
   }
@@ -461,7 +526,7 @@
     gap: 0.7rem;
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
-    text-shadow: 0 0 0.8em rgb(4 12 25 / 0.95), 0 0 0.3em rgb(4 12 25 / 0.8);
+    text-shadow: 0 0 0.8em rgb(var(--halo) / 0.95), 0 0 0.3em rgb(var(--halo) / 0.8);
     opacity: 0;
     animation: rise-in 1.6s var(--ease-calm) 4.6s forwards;
   }
@@ -471,7 +536,7 @@
     width: 4.5rem;
     height: 1.75rem;
     overflow: hidden;
-    border-bottom: 1px solid rgb(255 255 255 / 0.75);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 75%, transparent);
   }
 
   .sunrise-cue__sun {
@@ -517,7 +582,7 @@
   .greeting__veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 4%, rgb(9 25 46 / 0.56) 15%, rgb(9 25 46 / 0.5) 42%, transparent 60%);
+    background: linear-gradient(180deg, transparent 4%, rgb(var(--veil) / 0.56) 15%, rgb(var(--veil) / 0.5) 42%, transparent 60%);
   }
 
   .greeting__title {
@@ -551,6 +616,7 @@
     line-height: 1.05;
     letter-spacing: 0.04em;
     writing-mode: vertical-rl;
+    color: var(--color-snow);
     rotate: -4deg;
   }
 
@@ -573,7 +639,7 @@
     border-radius: 4px;
     background: #fffdfa;
     color: var(--color-midnight);
-    box-shadow: 0 2.2rem 3.6rem -1.2rem rgb(3 10 21 / 0.75), 0 0.3rem 0.8rem rgb(3 10 21 / 0.3);
+    box-shadow: 0 2.2rem 3.6rem -1.2rem rgb(var(--shade) / 0.75), 0 0.3rem 0.8rem rgb(var(--shade) / 0.3);
     rotate: -2.5deg;
   }
 
@@ -657,8 +723,8 @@
     padding-inline: 0.9rem;
     font-size: 0.85rem;
     white-space: nowrap;
-    color: rgb(255 255 255 / 0.88);
-    text-shadow: 0 0 0.8em rgb(4 12 25 / 0.9);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    text-shadow: 0 0 0.8em rgb(var(--halo) / 0.9);
     transform: translateX(-50%);
     /* カードの傾きを打ち消して水平に保つ */
     rotate: 2.5deg;
@@ -670,7 +736,7 @@
   }
 
   .avatar__toggle:hover {
-    color: var(--color-gold-light);
+    color: var(--color-accent);
   }
 
   .bear__heart,
@@ -714,7 +780,7 @@
     gap: 0.9rem;
     padding: 0.5rem 1.4rem 0.5rem 0.5rem;
     border-radius: 1.35rem;
-    background: rgb(7 20 38 / 0.72);
+    background: rgb(var(--veil) / 0.72);
     text-align: left;
     font-size: 0.95rem;
     line-height: 1.6;
@@ -722,7 +788,7 @@
   }
 
   .sender-note:hover {
-    background: rgb(7 20 38 / 0.88);
+    background: rgb(var(--veil) / 0.88);
     transform: translateY(-3px);
   }
 
@@ -730,7 +796,7 @@
     display: flex;
     align-items: center;
     gap: 0.35rem;
-    color: var(--color-gold-light);
+    color: var(--color-accent);
   }
 
   /* ───────── 実績:ガラスの展示ケース ───────── */
@@ -747,7 +813,7 @@
     border-top-color: rgb(255 255 255 / 0.42);
     border-radius: var(--radius-ice);
     background: linear-gradient(160deg, rgb(185 231 255 / 0.13), rgb(185 231 255 / 0.03) 42%, rgb(216 181 109 / 0.08));
-    box-shadow: 0 2.5rem 5rem -2rem rgb(0 0 0 / 0.65), inset 0 0 4rem rgb(185 231 255 / 0.05);
+    box-shadow: 0 2.5rem 5rem -2rem rgb(var(--shade) / 0.65), inset 0 0 4rem rgb(185 231 255 / 0.05);
   }
 
   .exhibit__spotlight {
@@ -763,7 +829,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     container-type: inline-size;
-    box-shadow: 0 1.8rem 2.4rem -0.4rem rgb(0 0 0 / 0.6);
+    box-shadow: 0 1.8rem 2.4rem -0.4rem rgb(var(--shade) / 0.6);
   }
 
   .medal > * {
@@ -856,6 +922,9 @@
   }
 
   .challenge__heading {
+    /* 広がる光に文字が隠れないよう、01 より手前に置く */
+    position: relative;
+    z-index: 1;
     font-size: clamp(1.65rem, 1.1rem + 2.2vw, 3.3rem);
   }
 
@@ -924,7 +993,7 @@
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: 0.2em;
-    color: var(--color-gold-light);
+    color: var(--color-accent);
   }
 
   @media (prefers-reduced-motion: reduce), (max-height: 559px) {
@@ -964,7 +1033,7 @@
     overflow: hidden;
     border: 1px solid rgb(216 181 109 / 0.42);
     border-radius: var(--radius-ice);
-    background: linear-gradient(120deg, rgb(216 181 109 / 0.13), rgb(16 43 70 / 0.55) 60%);
+    background: linear-gradient(120deg, rgb(216 181 109 / 0.13), rgb(var(--panel) / 0.55) 60%);
     transition: border-color 0.6s ease, transform 0.8s var(--ease-calm);
   }
 
@@ -994,7 +1063,7 @@
     border: 1px solid rgb(185 231 255 / 0.28);
     border-radius: 10px;
     background: #05070f;
-    box-shadow: 0 2.6rem 5rem -1.8rem rgb(0 0 0 / 0.8);
+    box-shadow: 0 2.6rem 5rem -1.8rem rgb(var(--shade) / 0.8);
     transition: transform 0.9s var(--ease-calm), border-color 0.6s ease;
   }
 
@@ -1005,7 +1074,7 @@
     padding: 0.7rem 1rem;
     border-bottom: 1px solid rgb(185 231 255 / 0.16);
     background: #0d1c30;
-    color: var(--color-ice);
+    color: var(--color-soft);
     font-size: 0.85rem;
   }
 
@@ -1024,9 +1093,9 @@
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    border: 1px solid rgb(185 231 255 / 0.17);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-ice);
-    background: linear-gradient(170deg, rgb(16 43 70 / 0.92), rgb(7 20 38 / 0.9));
+    background: linear-gradient(170deg, rgb(var(--panel) / 0.92), rgb(var(--veil) / 0.9));
     transition: transform 0.8s var(--ease-calm), border-color 0.6s ease, box-shadow 0.8s ease;
   }
 
@@ -1048,7 +1117,7 @@
   }
 
   .project-card:has(:focus-visible) {
-    outline: 2px solid var(--color-gold-light);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
 
@@ -1062,7 +1131,7 @@
     gap: 0.4rem;
     margin-top: auto;
     padding-top: 1.4rem;
-    color: var(--color-gold-light);
+    color: var(--color-accent);
     font-size: 0.95rem;
     transition: gap 0.5s var(--ease-calm);
   }
@@ -1071,7 +1140,7 @@
     .project-card:hover {
       transform: translateY(-7px);
       border-color: rgb(216 181 109 / 0.7);
-      box-shadow: 0 2.2rem 4rem -1.8rem rgb(0 0 0 / 0.75);
+      box-shadow: 0 2.2rem 4rem -1.8rem rgb(var(--shade) / 0.75);
     }
 
     .project-card:hover .project-image img {
@@ -1091,7 +1160,7 @@
     padding: clamp(1.4rem, 3vw, 2.25rem);
     border: 1px solid rgb(216 181 109 / 0.45);
     border-radius: var(--radius-ice);
-    background: linear-gradient(120deg, rgb(216 181 109 / 0.15), rgb(16 43 70 / 0.6) 55%);
+    background: linear-gradient(120deg, rgb(216 181 109 / 0.15), rgb(var(--panel) / 0.6) 55%);
   }
 
   .verify__actions {
@@ -1124,7 +1193,7 @@
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border-radius: var(--radius-ice);
-    background: var(--color-deep);
+    background: rgb(var(--panel));
   }
 
   .project-image__fallback {
@@ -1142,7 +1211,7 @@
   .project-image__fallback span {
     padding: 0.45rem 1.1rem;
     border-radius: var(--radius-ice);
-    background: rgb(7 20 38 / 0.72);
+    background: rgb(var(--veil) / 0.72);
     font-size: 0.9rem;
   }
 
@@ -1151,7 +1220,7 @@
   .closing__veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(7 20 38 / 0.42) 0%, rgb(7 20 38 / 0.58) 42%, transparent 66%);
+    background: linear-gradient(180deg, rgb(var(--veil) / 0.42) 0%, rgb(var(--veil) / 0.58) 42%, transparent 66%);
   }
 
   .action {
@@ -1184,7 +1253,7 @@
 
   .action:not(:disabled):hover {
     transform: translateY(-3px);
-    box-shadow: 0 1.2rem 2.4rem -1rem rgb(3 10 21 / 0.75);
+    box-shadow: 0 1.2rem 2.4rem -1rem rgb(var(--shade) / 0.75);
   }
 
   .action:not(:disabled):hover::before {
@@ -1210,22 +1279,23 @@
   }
 
   .action--frost {
-    border-color: rgb(255 255 255 / 0.62);
-    background: rgb(7 20 38 / 0.62);
+    border-color: color-mix(in srgb, var(--color-ink) 62%, transparent);
+    background: rgb(var(--veil) / 0.62);
   }
 
   .action--frost:hover {
-    border-color: var(--color-snow);
+    border-color: var(--color-ink);
   }
 
   .action--vermilion {
     background: var(--color-vermilion);
+    color: var(--color-snow);
   }
 
   .action--pending {
-    border: 1px dashed rgb(255 255 255 / 0.5);
-    background: rgb(7 20 38 / 0.72);
-    color: rgb(255 255 255 / 0.88);
+    border: 1px dashed color-mix(in srgb, var(--color-ink) 50%, transparent);
+    background: rgb(var(--veil) / 0.72);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
     cursor: not-allowed;
   }
 
@@ -1241,8 +1311,193 @@
     flex-shrink: 0;
     padding: 0.1rem 0.6rem;
     border-radius: 3px;
-    background: rgb(255 255 255 / 0.16);
+    background: color-mix(in srgb, var(--color-ink) 16%, transparent);
     font-size: 0.8rem;
+  }
+
+  /* ───────── 配色のスイッチ ───────── */
+
+  .theme-switch {
+    display: grid;
+    place-items: center;
+    height: 3rem;
+    padding-inline: 0.35rem;
+    cursor: pointer;
+  }
+
+  /* 夜空と青空を重ねておき、青空の透明度だけを変える */
+  .theme-switch__track {
+    position: relative;
+    display: block;
+    width: 3.75rem;
+    height: 2rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 62% 30%, #fff 0 0.9px, transparent 1.5px),
+      radial-gradient(circle at 78% 58%, #fff 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 90% 28%, #fff 0 0.8px, transparent 1.4px),
+      radial-gradient(circle at 66% 76%, #fff 0 0.8px, transparent 1.4px),
+      linear-gradient(160deg, #0a1b35, #2b5380);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+    transition: box-shadow 0.4s ease;
+  }
+
+  .theme-switch__track::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* 雲をひとつ浮かべた青空 */
+    background:
+      radial-gradient(circle at 20% 70%, #fff 0 0.32rem, transparent 0.36rem),
+      radial-gradient(circle at 31% 58%, #fff 0 0.42rem, transparent 0.46rem),
+      radial-gradient(circle at 41% 71%, #fff 0 0.3rem, transparent 0.34rem),
+      linear-gradient(160deg, #4ea6e6, #a9d8f7);
+    box-shadow: inset 0 0 0 1px rgb(20 74 124 / 0.4);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .theme-switch__knob {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 36% 34%, rgb(152 172 196 / 0.75) 0 0.17rem, transparent 0.2rem),
+      radial-gradient(circle at 64% 60%, rgb(152 172 196 / 0.6) 0 0.24rem, transparent 0.27rem),
+      radial-gradient(circle at 34% 72%, rgb(152 172 196 / 0.5) 0 0.11rem, transparent 0.14rem), #f2f6fb;
+    box-shadow: 0 0 0.6rem rgb(205 228 255 / 0.55);
+    transition: transform 0.7s var(--ease-calm);
+  }
+
+  .theme-switch__knob::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 38% 34%, #fff6cf, #ffd25e 48%, #f8ab33);
+    box-shadow: 0 0 0.9rem rgb(255 208 92 / 0.95);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  [data-theme="light"] {
+    .theme-switch__track::before,
+    .theme-switch__knob::after {
+      opacity: 1;
+    }
+
+    .theme-switch__knob {
+      transform: translateX(1.75rem);
+    }
+  }
+
+  @media (hover: hover) {
+    .theme-switch:hover .theme-switch__track {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45), 0 0 0 3px color-mix(in srgb, var(--color-gold) 55%, transparent);
+    }
+  }
+
+  /* ───────── 明るい配色 ───────── */
+
+  [data-theme="light"] {
+    .backdrop__layer--night {
+      background: radial-gradient(120% 80% at 70% 0%, #cfe7f9 0%, transparent 62%), #f0f8fe;
+    }
+
+    .backdrop__layer--gold {
+      background:
+        radial-gradient(60% 55% at 50% 0%, rgb(255 214 128 / 0.42), transparent 70%),
+        radial-gradient(80% 60% at 50% 110%, rgb(255 214 128 / 0.32), transparent 70%), #fdfaf3;
+    }
+
+    .backdrop__layer--abyss {
+      background: radial-gradient(90% 70% at 50% 45%, #ffffff 0%, #dce9f4 78%);
+    }
+
+    .backdrop__layer--ice {
+      background:
+        radial-gradient(90% 70% at 12% 8%, #ffffff, transparent 62%),
+        radial-gradient(80% 70% at 95% 90%, rgb(150 203 240 / 0.5), transparent 65%), #e8f3fc;
+    }
+
+    .backdrop__layer--dawn {
+      background: linear-gradient(180deg, #c5e2f7 0%, #e9f4fc 48%, #fdeed8 80%, #fbdcae 100%);
+    }
+
+    .scene {
+      background: linear-gradient(180deg, #9ccdf1 0%, #d3e8f8 45%, #eff7fd 72%, #e2edf7 100%);
+    }
+
+    .scene__glow {
+      background: radial-gradient(46% 50% at 52.5% 64%, rgb(255 226 158 / 0.8), rgb(255 206 134 / 0.3) 48%, transparent 76%);
+    }
+
+    .scene__mist {
+      background:
+        radial-gradient(38% 50% at 28% 55%, rgb(255 255 255 / 0.5), transparent 72%),
+        radial-gradient(44% 46% at 74% 48%, rgb(255 255 255 / 0.42), transparent 72%);
+    }
+
+    /* 濃い文字が木立や屋根に重なっても読めるよう、霞を濃くする */
+    .hero::before {
+      background:
+        radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%),
+        radial-gradient(32rem 11rem at 50% 100%, rgb(var(--halo) / 0.97) 30%, transparent 100%);
+    }
+
+    .greeting__veil {
+      background: linear-gradient(180deg, transparent 4%, rgb(var(--veil) / 0.76) 15%, rgb(var(--veil) / 0.72) 42%, transparent 60%);
+    }
+
+    .closing__veil {
+      background: linear-gradient(180deg, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0.72) 42%, transparent 66%);
+    }
+
+    .sunrise-cue__sun {
+      background: #f0a92f;
+    }
+
+    .avatar-badge {
+      box-shadow: 0 0 0 1px var(--color-line);
+    }
+
+    .exhibit {
+      border-color: rgb(176 134 52 / 0.32);
+      background: linear-gradient(160deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.62) 42%, rgb(255 243 215 / 0.85));
+      box-shadow: 0 2.5rem 5rem -2rem rgb(var(--shade) / 0.42), inset 0 0 4rem rgb(255 255 255 / 0.6);
+    }
+
+    .exhibit__spotlight {
+      background: conic-gradient(from 156deg at 50% -6%, transparent 0deg, rgb(255 219 138 / 0.42) 24deg, transparent 48deg);
+    }
+
+    .challenge__digits--dark {
+      color: #d3e0ec;
+      text-shadow: 0 1px 0 #ffffff, 0 -1px 0 rgb(122 152 184 / 0.55);
+    }
+
+    .challenge__halo {
+      background: radial-gradient(circle, rgb(255 214 126 / 0.72) 0%, rgb(255 222 150 / 0.32) 30%, transparent 62%);
+    }
+
+    .browser-frame {
+      border-color: rgb(12 33 64 / 0.2);
+      background: #f5f7fc;
+    }
+
+    .browser-frame__bar {
+      border-bottom-color: var(--color-line);
+      background: #ffffff;
+    }
+
+    :is(.gateway, .verify, .project-card):not(:hover) {
+      box-shadow: 0 1.4rem 2.8rem -1.8rem rgb(var(--shade) / 0.5);
+    }
   }
 }
 
@@ -1311,6 +1566,26 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* 配色の切り替え: 新しい画面が、スイッチの位置から光のように広がる */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 1.4s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--switch-x, 50%) var(--switch-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--switch-x, 50%) var(--switch-y, 0));
   }
 }
 

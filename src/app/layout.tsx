@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Zen_Kaku_Gothic_New, Zen_Old_Mincho } from "next/font/google";
-import { siteConfig } from "@/data/site";
 import localFont from "next/font/local";
+import { siteConfig } from "@/data/site";
+import { themeColors, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({
@@ -68,8 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071426",
-  colorScheme: "dark",
+  themeColor: themeColors[siteConfig.defaultTheme],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -77,12 +77,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="ja"
       data-scene="night"
+      data-theme={siteConfig.defaultTheme}
       suppressHydrationWarning
       className={`${bodoni.variable} ${mincho.variable} ${gothic.variable} ${maru.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <noscript>
-          <style>{`[data-reveal],[data-stage]{opacity:1!important;transform:none!important}[data-stage]{position:static!important}[data-pin]{height:auto!important}[data-pin-frame]{position:static!important;height:auto!important;overflow:visible!important}`}</style>
+          <style>{`.theme-switch{display:none!important}[data-reveal],[data-stage]{opacity:1!important;transform:none!important}[data-stage]{position:static!important}[data-pin]{height:auto!important}[data-pin-frame]{position:static!important;height:auto!important;overflow:visible!important}`}</style>
         </noscript>
         {children}
       </body>

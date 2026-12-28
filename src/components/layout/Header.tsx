@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import { navigation } from "@/data/site";
 
 export function Header() {
@@ -39,11 +40,11 @@ export function Header() {
   return (
     <header className={`site-header ${scrolled && !open ? "site-header--scrolled" : ""}`}>
       <div className="shell flex h-18 items-center justify-between">
-        <a href="#top" onClick={() => setOpen(false)} className="flex items-baseline gap-2.5 text-snow">
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-baseline gap-2.5 text-ink">
           <span className="font-mincho text-lg font-semibold tracking-[0.12em]">謹賀新年</span>
           <span className="font-display text-xl">2027</span>
         </a>
-        <nav aria-label="メインナビゲーション" className="hidden lg:block">
+        <nav aria-label="メインナビゲーション" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-9 text-sm">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -59,10 +60,13 @@ export function Header() {
             </li>
           </ul>
         </nav>
+        <div className="max-lg:ml-auto lg:ml-7">
+          <ThemeSwitch />
+        </div>
         <button
           ref={toggleRef}
           type="button"
-          className="-mr-3 grid size-12 place-items-center text-snow lg:hidden"
+          className="-mr-3 ml-1 grid size-12 place-items-center text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}

@@ -80,7 +80,7 @@ export function Challenge() {
 
         <div className="challenge__stages">
           <Stage progress={scrollYProgress} pinned={pinned} range={[0.02, 0.09, 0.21, 0.26]}>
-            <p className="font-mincho text-[clamp(1.45rem,1rem+2.1vw,2.9rem)] leading-normal font-semibold text-snow">
+            <p className="font-mincho text-[clamp(1.45rem,1rem+2.1vw,2.9rem)] leading-normal font-semibold text-ink">
               <span className="inline-block">まだ、一度も</span>
               <span className="inline-block">1位を獲得していない。</span>
             </p>

@@ -41,7 +41,8 @@ export function Hero() {
         <span aria-hidden className="sunrise-cue__horizon">
           <span className="sunrise-cue__sun" />
         </span>
-        <span>スクロールして、夜明けへ</span>
+        <span className="theme-dark">スクロールして、夜明けへ</span>
+        <span className="theme-light">スクロールして、新年のご挨拶へ</span>
       </a>
     </section>
   );

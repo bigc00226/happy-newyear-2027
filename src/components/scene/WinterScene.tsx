@@ -40,6 +40,7 @@ function Layer({ children, depth, x, y, travel, className = "" }: LayerProps) {
 /**
  * 3Dレンダリングした「夜」と「夜明け」の2組の背景を重ね、
  * dawn の値で光だけを移り変わらせる冬の情景。
+ * 明るい配色では「昼」の1組に替わり、dawn は昇る太陽と暖かな光の強さになる。
  */
 export function WinterScene({ dawn, travel, preload = false }: WinterSceneProps) {
   const x = useSpring(0, { stiffness: 40, damping: 18, mass: 0.8 });
@@ -70,7 +71,7 @@ export function WinterScene({ dawn, travel, preload = false }: WinterSceneProps)
         <Plate name="sky" dawn={dawn} preload={preload} />
       </Layer>
       <Layer depth={0.06} {...layer}>
-        <m.div className="scene__moon" style={{ opacity: moonOpacity }}>
+        <m.div className="scene__moon theme-dark" style={{ opacity: moonOpacity }}>
           <Plate name="moon" preload={preload} />
         </m.div>
       </Layer>

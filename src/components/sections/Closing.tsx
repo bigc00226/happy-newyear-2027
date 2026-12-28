@@ -40,11 +40,11 @@ export function Closing() {
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-8 font-mincho text-[clamp(1.25rem,1rem+1.3vw,1.95rem)] leading-relaxed font-semibold text-snow">
+          <p className="mt-8 font-mincho text-[clamp(1.25rem,1rem+1.3vw,1.95rem)] leading-relaxed font-semibold text-ink">
             <span className="inline-block">2027年、新しい挑戦を</span>
             <span className="inline-block">一緒に始めませんか？</span>
           </p>
-          <div className="mx-auto mt-7 max-w-[42em] space-y-2 leading-loose text-snow">
+          <div className="mx-auto mt-7 max-w-[42em] space-y-2 leading-loose text-ink">
             <p>Webサイト制作からWebシステム、AI開発まで。</p>
             <p>お客様のアイデアを技術で形にし、ビジネスの可能性を広げるお手伝いをいたします。</p>
             <p>新しい一年が、皆様にとって実り多い一年となりますように。</p>

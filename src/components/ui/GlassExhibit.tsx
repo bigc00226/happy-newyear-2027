@@ -20,7 +20,7 @@ export function GlassExhibit({ children, className = "", delay = 0 }: GlassExhib
   const rotateY = useSpring(0, spring);
   const lightX = useSpring(50, spring);
   const lightY = useSpring(0, spring);
-  const reflection = useMotionTemplate`radial-gradient(36rem circle at ${lightX}% ${lightY}%, rgb(255 255 255 / 0.13), transparent 62%)`;
+  const reflection = useMotionTemplate`radial-gradient(36rem circle at ${lightX}% ${lightY}%, rgb(255 255 255 / var(--glint)), transparent 62%)`;
 
   const handleMove = (event: React.PointerEvent) => {
     if (reduced || event.pointerType !== "mouse" || !ref.current) return;

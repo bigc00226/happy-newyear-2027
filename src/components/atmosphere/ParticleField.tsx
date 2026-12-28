@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getTheme, subscribeTheme } from "@/lib/theme";
 
 type Flake = {
   x: number;
@@ -64,22 +65,47 @@ export function ParticleField() {
     if (!back || !front || !backContext || !frontContext) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const flakeSprite = createSprite(32, [
-      [0, "rgba(255,255,255,1)"],
-      [0.45, "rgba(245,251,255,.85)"],
-      [1, "rgba(220,240,255,0)"],
-    ]);
-    const bokehSprite = createSprite(96, [
-      [0, "rgba(255,255,255,.75)"],
-      [0.55, "rgba(235,247,255,.45)"],
-      [1, "rgba(215,238,255,0)"],
-    ]);
-    const goldSprite = createSprite(48, [
-      [0, "rgba(255,244,214,1)"],
-      [0.18, "rgba(240,206,132,.8)"],
-      [0.5, "rgba(216,181,109,.22)"],
-      [1, "rgba(216,181,109,0)"],
-    ]);
+    const sprites = {
+      dark: {
+        flake: createSprite(32, [
+          [0, "rgba(255,255,255,1)"],
+          [0.45, "rgba(245,251,255,.85)"],
+          [1, "rgba(220,240,255,0)"],
+        ]),
+        bokeh: createSprite(96, [
+          [0, "rgba(255,255,255,.75)"],
+          [0.55, "rgba(235,247,255,.45)"],
+          [1, "rgba(215,238,255,0)"],
+        ]),
+        gold: createSprite(48, [
+          [0, "rgba(255,244,214,1)"],
+          [0.18, "rgba(240,206,132,.8)"],
+          [0.5, "rgba(216,181,109,.22)"],
+          [1, "rgba(216,181,109,0)"],
+        ]),
+      },
+      // 明るい背景でも雪が見えるよう、白い粒のふちに淡い青の影をつける
+      light: {
+        flake: createSprite(32, [
+          [0, "rgba(255,255,255,1)"],
+          [0.4, "rgba(255,255,255,.95)"],
+          [0.62, "rgba(122,168,208,.6)"],
+          [1, "rgba(122,168,208,0)"],
+        ]),
+        bokeh: createSprite(96, [
+          [0, "rgba(255,255,255,.8)"],
+          [0.6, "rgba(255,255,255,.5)"],
+          [0.8, "rgba(160,196,226,.26)"],
+          [1, "rgba(160,196,226,0)"],
+        ]),
+        gold: createSprite(48, [
+          [0, "rgba(226,166,54,1)"],
+          [0.2, "rgba(222,170,72,.7)"],
+          [0.5, "rgba(222,176,90,.24)"],
+          [1, "rgba(222,176,90,0)"],
+        ]),
+      },
+    };
 
     let width = 0;
     let height = 0;
@@ -142,6 +168,10 @@ export function ParticleField() {
 
     const draw = (time: number, delta: number, scrollShift: number) => {
       const seconds = time / 1000;
+      const theme = getTheme();
+      const sprite = sprites[theme];
+      // 明るい配色では文字が濃色になるため、文字の手前を舞う雪を控えめにする
+      const frontStrength = reduced.matches ? 0 : theme === "light" ? 0.55 : 1;
       const target = INTENSITY[document.documentElement.dataset.scene ?? "night"] ?? INTENSITY.night;
       for (let i = 0; i < 3; i++) level[i] += (target[i] - level[i]) * Math.min(1, delta * 1.4);
       const windTarget = Math.sin(seconds * 0.11) * 14 + Math.sin(seconds * 0.043) * 10;
@@ -163,12 +193,12 @@ export function ParticleField() {
         else if (flake.x < -margin) flake.x = width + margin;
 
         // 静止画では、手前の大きな雪が文字に重なったままになるため描かない
-        const strength = flake.layer === 2 ? (reduced.matches ? 0 : level[1]) : level[0];
+        const strength = flake.layer === 2 ? level[1] * frontStrength : level[0];
         if (strength < 0.01) continue;
         const context = flake.layer === 2 ? frontContext : backContext;
         context.globalAlpha = flake.alpha * strength;
         context.drawImage(
-          flake.layer === 2 ? bokehSprite : flakeSprite,
+          flake.layer === 2 ? sprite.bokeh : sprite.flake,
           flake.x - flake.size / 2,
           flake.y - flake.size / 2,
           flake.size,
@@ -183,7 +213,7 @@ export function ParticleField() {
           if (mote.y < -20) mote.y = height + 20;
           else if (mote.y > height + 20) mote.y = -20;
           backContext.globalAlpha = level[2] * (0.35 + 0.45 * Math.sin(seconds * 1.1 + mote.phase) ** 2);
-          backContext.drawImage(goldSprite, mote.x, mote.y, mote.size, mote.size);
+          backContext.drawImage(sprite.gold, mote.x, mote.y, mote.size, mote.size);
         }
       }
     };
@@ -225,7 +255,9 @@ export function ParticleField() {
     window.addEventListener("resize", handleResize);
     document.addEventListener("visibilitychange", start);
     reduced.addEventListener("change", start);
+    const unsubscribeTheme = subscribeTheme(start);
     return () => {
+      unsubscribeTheme();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("visibilitychange", start);

@@ -9,12 +9,12 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-midnight">
-      <div className="shell grid gap-8 py-10 text-sm text-ice/85 lg:grid-cols-[1fr_auto] lg:items-center">
+    <footer className="relative border-t border-line bg-page">
+      <div className="shell grid gap-8 py-10 text-sm text-soft/85 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="flex items-center gap-4">
           <AvatarBadge className="size-12" />
           <p>
-            <span lang="en" className="block font-display text-lg leading-snug text-snow">
+            <span lang="en" className="block font-display text-lg leading-snug text-ink">
               {siteConfig.name}
             </span>
             <span>{siteConfig.role}</span>
