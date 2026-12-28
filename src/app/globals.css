@@ -134,6 +134,18 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     padding-inline: clamp(1.25rem, 5vw, 4rem);
   }
 
+  /* 画面に入るにつれて現れる。未対応のブラウザーと「動きを減らす」設定では、最初から表示する */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        --from: calc(var(--late, 0) * 16rem);
+        animation: reveal-in 1ms ease-out both;
+        animation-timeline: view();
+        animation-range: entry var(--from) entry calc(var(--from) + 11rem);
+      }
+    }
+  }
+
   .display-heading {
     font-family: var(--font-mincho);
     font-size: clamp(1.95rem, 1.2rem + 3.2vw, 4.2rem);
@@ -428,10 +440,12 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
   .hero::before {
     content: "";
     position: absolute;
-    inset: 0;
+    /* 下端の光が、次の挨拶との境目で途切れないように少しはみ出させる */
+    inset: 0 0 -11rem;
     background:
-      radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%),
-      radial-gradient(28rem 9rem at 50% 100%, rgb(var(--halo) / 0.88), transparent 100%);
+      radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%) 0 0 / 100% calc(100% - 11rem) no-repeat,
+      radial-gradient(28rem 9rem at 50% calc(100% - 11rem), rgb(var(--halo) / 0.88), transparent 100%);
+    pointer-events: none;
   }
 
   .hero__content {
@@ -579,15 +593,33 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
 
   /* ───────── 新年の挨拶 ───────── */
 
+  .greeting__stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    /* 上は固定ヘッダー(4.5rem)の分を含む */
+    padding-block: 6rem 2.5rem;
+  }
+
   .greeting__veil {
+    --strength: 0.54;
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 4%, rgb(var(--veil) / 0.56) 15%, rgb(var(--veil) / 0.5) 42%, transparent 60%);
+    inset: 0 0 -34svh;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(var(--veil) / var(--strength)) 11svh,
+      rgb(var(--veil) / var(--strength)) calc(100% - 34svh),
+      transparent
+    );
+    pointer-events: none;
   }
 
   .greeting__title {
     font-family: var(--font-mincho);
-    font-size: clamp(1.75rem, min(1.1rem + 2.7vw, 6svh), 3.6rem);
+    /* 縦書きのとき、題字の高さ(約14文字分)が1画面に収まる大きさ */
+    font-size: clamp(1.75rem, min(1.1rem + 2.7vw, 5.6svh), 3.6rem);
     font-weight: 600;
     line-height: 1.6;
   }
@@ -1446,12 +1478,12 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     /* 濃い文字が木立や屋根に重なっても読めるよう、霞を濃くする */
     .hero::before {
       background:
-        radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%),
-        radial-gradient(32rem 11rem at 50% 100%, rgb(var(--halo) / 0.97) 30%, transparent 100%);
+        radial-gradient(62% 44% at 50% 40%, rgb(var(--halo) / 0.6), transparent 100%) 0 0 / 100% calc(100% - 11rem) no-repeat,
+        radial-gradient(32rem 11rem at 50% calc(100% - 11rem), rgb(var(--halo) / 0.97) 30%, transparent 100%);
     }
 
     .greeting__veil {
-      background: linear-gradient(180deg, transparent 4%, rgb(var(--veil) / 0.76) 15%, rgb(var(--veil) / 0.72) 42%, transparent 60%);
+      --strength: 0.75;
     }
 
     .closing__veil {
@@ -1617,6 +1649,13 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
   }
   74% {
     transform: scale(1.025);
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 28px);
   }
 }
 
