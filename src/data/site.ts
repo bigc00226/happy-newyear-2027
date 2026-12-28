@@ -18,12 +18,11 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   title: "謹賀新年 2027 | 新しい年。新しい挑戦。新しい可能性。",
   description:
-    "2027年 新年のご挨拶。CrowdWorksエンジニア部門第2位の活動実績と、Webサイト制作・Webシステム開発・AI開発・モバイルアプリ開発の制作実績をご紹介します。新しい挑戦を、一緒に始めませんか。",
+    "2027年 新年のご挨拶。クラウドワークス エンジニア部門第2位の活動実績と、Webサイト制作・Webシステム開発・AI開発・モバイルアプリ開発の制作実績をご紹介します。新しい挑戦を、一緒に始めませんか。",
   /** 初めて訪れた人に見せる配色。以降は、本人がヘッダーのスイッチで選んだ配色が優先されます。 */
-  defaultTheme: "dark" as Theme,
+  defaultTheme: "light" as Theme,
   links: {
     works: "https://apple-works.vercel.app/",
-    portfolio: "https://loveapple-portfolio.vercel.app/works",
     /** CrowdWorks の公開プロフィールとランキング */
     profile: "https://crowdworks.jp/public/employees/7102715",
     ranking: "https://crowdworks.jp/public/employees/7102715/ranking",

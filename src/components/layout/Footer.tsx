@@ -3,8 +3,8 @@ import { siteConfig } from "@/data/site";
 
 const LINKS = [
   { href: siteConfig.links.works, label: "制作実績" },
-  { href: siteConfig.links.profile, label: "CrowdWorksプロフィール" },
-  { href: siteConfig.links.ranking, label: "CrowdWorksランキング" },
+  { href: siteConfig.links.profile, label: "クラウドワークスのプロフィール" },
+  { href: siteConfig.links.ranking, label: "クラウドワークスのランキング" },
 ] as const;
 
 export function Footer() {

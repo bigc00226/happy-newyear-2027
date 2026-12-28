@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import type { Project } from "@/data/projects";
 
 type ProjectImageProps = {
-  image: Project["image"];
+  image?: { src: string; alt: string };
   /** 実際の表示幅。適切な解像度の画像を選ぶために使う */
   sizes: string;
 };

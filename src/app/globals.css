@@ -138,10 +138,10 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .reveal {
-        --from: calc(var(--late, 0) * 16rem);
+        --from: calc(var(--late, 0) * 8rem);
         animation: reveal-in 1ms ease-out both;
         animation-timeline: view();
-        animation-range: entry var(--from) entry calc(var(--from) + 11rem);
+        animation-range: entry var(--from) entry calc(var(--from) + 7rem);
       }
     }
   }
@@ -666,7 +666,6 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     /* 中のアバターは親の幅を基準にするため、幅は必ず固定値で持たせる */
     width: 15.5rem;
     max-width: 100%;
-    margin-bottom: 3.25rem;
     padding-bottom: 1.35rem;
     border-radius: 4px;
     background: #fffdfa;
@@ -742,33 +741,6 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     width: 0.6em;
     margin-left: -0.12em;
     font-style: oblique 10deg;
-  }
-
-  .avatar__toggle {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 50%;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 2.75rem;
-    padding-inline: 0.9rem;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
-    text-shadow: 0 0 0.8em rgb(var(--halo) / 0.9);
-    transform: translateX(-50%);
-    /* カードの傾きを打ち消して水平に保つ */
-    rotate: 2.5deg;
-  }
-
-  .avatar__toggle svg {
-    width: 0.95rem;
-    height: 0.95rem;
-  }
-
-  .avatar__toggle:hover {
-    color: var(--color-accent);
   }
 
   .bear__heart,
@@ -1056,39 +1028,6 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
 
   /* ───────── 制作実績 ───────── */
 
-  .gateway {
-    position: relative;
-    display: block;
-    height: 100%;
-    padding: clamp(1.6rem, 3.4vw, 2.6rem);
-    padding-right: 6rem;
-    overflow: hidden;
-    border: 1px solid rgb(216 181 109 / 0.42);
-    border-radius: var(--radius-ice);
-    background: linear-gradient(120deg, rgb(216 181 109 / 0.13), rgb(var(--panel) / 0.55) 60%);
-    transition: border-color 0.6s ease, transform 0.8s var(--ease-calm);
-  }
-
-  .gateway__arrow {
-    position: absolute;
-    top: 50%;
-    right: 1.75rem;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-top: -1.3rem;
-    color: var(--color-gold);
-    transition: transform 0.7s var(--ease-calm);
-  }
-
-  .gateway:hover {
-    border-color: var(--color-gold);
-    transform: translateY(-5px);
-  }
-
-  .gateway:hover .gateway__arrow {
-    transform: translate(5px, -5px);
-  }
-
   .browser-frame {
     display: block;
     overflow: hidden;
@@ -1119,71 +1058,6 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     border-radius: 0;
   }
 
-  .project-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-ice);
-    background: linear-gradient(170deg, rgb(var(--panel) / 0.92), rgb(var(--veil) / 0.9));
-    transition: transform 0.8s var(--ease-calm), border-color 0.6s ease, box-shadow 0.8s ease;
-  }
-
-  .project-card .project-image {
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-  }
-
-  .project-card .project-image img {
-    transition: transform 1.4s var(--ease-calm);
-  }
-
-  /* 見出しのリンクをカード全体に広げ、どこを押しても詳細が開くようにする */
-  .project-card__link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  .project-card:has(:focus-visible) {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
-  }
-
-  .project-card__link:focus-visible {
-    outline: none;
-  }
-
-  .project-card__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: auto;
-    padding-top: 1.4rem;
-    color: var(--color-accent);
-    font-size: 0.95rem;
-    transition: gap 0.5s var(--ease-calm);
-  }
-
-  @media (hover: hover) {
-    .project-card:hover {
-      transform: translateY(-7px);
-      border-color: rgb(216 181 109 / 0.7);
-      box-shadow: 0 2.2rem 4rem -1.8rem rgb(var(--shade) / 0.75);
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.035);
-    }
-
-    .project-card:hover .project-card__more {
-      gap: 0.8rem;
-    }
-  }
-
   .verify {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -1200,6 +1074,13 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     flex-direction: column;
     grid-column: 1 / -1;
     gap: 0.9rem;
+  }
+
+  /* 幅の狭い画面では、文章に全幅を使って言葉の途中での改行を防ぐ */
+  @media (max-width: 479px) {
+    .verify {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (min-width: 640px) {
@@ -1249,10 +1130,15 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
 
   /* ───────── 結び ───────── */
 
+  /* 前の章との境目に線が出ないよう、風景の上端をなじませる */
+  .closing__scene {
+    mask-image: linear-gradient(180deg, transparent, #000 34svh);
+  }
+
   .closing__veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgb(var(--veil) / 0.42) 0%, rgb(var(--veil) / 0.58) 42%, transparent 66%);
+    background: linear-gradient(180deg, transparent, rgb(var(--veil) / 0.46) 14svh, rgb(var(--veil) / 0.58) 42%, transparent 66%);
   }
 
   .action {
@@ -1487,7 +1373,7 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
     }
 
     .closing__veil {
-      background: linear-gradient(180deg, rgb(var(--veil) / 0.5) 0%, rgb(var(--veil) / 0.72) 42%, transparent 66%);
+      background: linear-gradient(180deg, transparent, rgb(var(--veil) / 0.55) 14svh, rgb(var(--veil) / 0.72) 42%, transparent 66%);
     }
 
     .sunrise-cue__sun {
@@ -1527,7 +1413,7 @@ html[data-warm][data-theme="light"] .scene .theme-dark {
       background: #ffffff;
     }
 
-    :is(.gateway, .verify, .project-card):not(:hover) {
+    .verify:not(:hover) {
       box-shadow: 0 1.4rem 2.8rem -1.8rem rgb(var(--shade) / 0.5);
     }
   }

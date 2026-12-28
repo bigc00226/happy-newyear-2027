@@ -22,7 +22,7 @@ export const achievements: readonly Achievement[] = [
     id: "first-month",
     title: "活動開始から、わずか1か月",
     description:
-      "CrowdWorksで活動を開始してから、わずか1か月でエンジニア部門ランキング2位を獲得。",
+      "クラウドワークスで活動を開始してから、わずか1か月でエンジニア部門ランキング2位を獲得。",
     ranks: [engineer],
   },
   {

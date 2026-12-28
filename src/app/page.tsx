@@ -18,7 +18,7 @@ const structuredData = {
   name: siteConfig.name,
   description: siteConfig.description,
   url: siteConfig.url,
-  sameAs: [siteConfig.links.works, siteConfig.links.portfolio, siteConfig.links.profile],
+  sameAs: [siteConfig.links.works, siteConfig.links.profile],
   knowsAbout: ["Webサイト制作", "Webシステム開発", "AI開発", "モバイルアプリ開発"],
 };
 

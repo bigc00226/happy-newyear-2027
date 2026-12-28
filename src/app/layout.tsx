@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "モバイルアプリ開発",
     "Next.js",
     "フリーランスエンジニア",
-    "CrowdWorks",
+    "クラウドワークス",
   ],
   alternates: { canonical: "/" },
   openGraph: {

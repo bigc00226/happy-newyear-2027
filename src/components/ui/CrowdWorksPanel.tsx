@@ -9,10 +9,10 @@ export function CrowdWorksPanel() {
       <AvatarBadge className="size-20 sm:size-24" />
       <div>
         <h3 className="font-mincho text-[clamp(1.25rem,1.1rem+0.7vw,1.65rem)] leading-snug font-semibold text-ink">
-          実際の順位を、CrowdWorksでご確認ください。
+          実際の順位を、クラウドワークスでご確認ください。
         </h3>
         <p className="mt-2.5 leading-relaxed text-soft">
-          ランキングとプロフィールを、CrowdWorksのページで直接ご覧いただけます。
+          ランキングとプロフィールを、クラウドワークスのページで直接ご覧いただけます。
         </p>
       </div>
       <div className="verify__actions">

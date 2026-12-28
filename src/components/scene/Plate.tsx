@@ -48,10 +48,13 @@ function PlateImage({ src, name, preload }: { src: string; name: PlateName; prel
 }
 
 export function Plate({ name, dawn, preload = false }: PlateProps) {
-  if (!dawn) return <PlateImage src={`/scene/${name}.webp`} name={name} preload={preload} />;
   // 使わない配色の画像は display: none の遅延読み込みになり、切り替えるまで通信しない。
   // 先読みするのは、初めて訪れた人が見る配色だけ
   const { defaultTheme } = siteConfig;
+  // dawn のない画像は月だけ。暗い配色でのみ表示される
+  if (!dawn) {
+    return <PlateImage src={`/scene/${name}.webp`} name={name} preload={preload && defaultTheme === "dark"} />;
+  }
   return (
     <>
       <div className="theme-dark absolute inset-0">

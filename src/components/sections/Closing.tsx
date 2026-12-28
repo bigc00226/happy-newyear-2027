@@ -25,7 +25,7 @@ export function Closing() {
       aria-labelledby="contact-title"
       className="relative min-h-[148svh]"
     >
-      <div className="absolute inset-0 -z-20">
+      <div className="closing__scene absolute inset-0 -z-20">
         <m.div className="sticky top-0 h-svh overflow-hidden" style={{ opacity }}>
           <WinterScene dawn={dawn} travel={scrollYProgress} />
         </m.div>
@@ -54,14 +54,17 @@ export function Closing() {
           <ActionLink href={siteConfig.links.works} variant="gold">
             制作実績を見る
           </ActionLink>
-          <ActionLink href={siteConfig.links.profile}>CrowdWorksプロフィールを見る</ActionLink>
+          <ActionLink href={siteConfig.links.profile}>
+            <span className="inline-block">クラウドワークスの</span>
+            <span className="inline-block">プロフィールを見る</span>
+          </ActionLink>
           <ContactAction />
         </Reveal>
         <Reveal delay={0.25} className="mt-8 flex justify-center">
           <a href={siteConfig.links.ranking} target="_blank" rel="noopener noreferrer" className="sender-note">
             <AvatarBadge className="size-15" />
             <span>
-              CrowdWorksでは、このアイコンが目印です。
+              クラウドワークスでは、このアイコンが目印です。
               <span className="sender-note__link">
                 ランキングを確認する
                 <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.6} />

@@ -18,9 +18,8 @@ npm run lint
 | お問い合わせ先 | 環境変数 `NEXT_PUBLIC_CONTACT_URL`(URL または `mailto:`)。未設定の間、相談ボタンは「準備中」になります |
 | 公開URL | 環境変数 `NEXT_PUBLIC_SITE_URL`。Vercel では未設定でも自動で解決されます |
 | 表示名・リンク・SEO文言 | `src/data/site.ts` |
-| 最初に見せる配色 | `src/data/site.ts` の `defaultTheme`。`"dark"`(夜)か `"light"`(朝)。訪問者がヘッダーのスイッチで選んだ配色は、その端末に保存され優先されます |
-| 制作実績 | `src/data/projects.ts` の `projects` に追加。画像は `public/works/` へ |
-| Apple-Works の件数 | `src/data/projects.ts` の `showcase`。サイト側の本数が増えたら `asOf` の日付と一緒に更新 |
+| 最初に見せる配色 | `src/data/site.ts` の `defaultTheme`。`"light"`(朝。現在の設定)か `"dark"`(夜)。訪問者がヘッダーのスイッチで選んだ配色は、その端末に保存され優先されます |
+| 制作実績(Apple-Works の紹介文・件数・画像) | `src/data/projects.ts` の `showcase`。サイト側の本数が増えたら `asOf` の日付と一緒に更新 |
 
 環境変数の見本は `.env.example` にあります。変更後は再ビルドが必要です。
 

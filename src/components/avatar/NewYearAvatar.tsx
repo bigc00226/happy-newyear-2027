@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, useInView, type Variants } from "framer-motion";
 import * as m from "framer-motion/m";
-import { Pause, Play } from "lucide-react";
 import { avatarPhraseDuration, avatarPhrases, avatarStillPhrase } from "@/data/avatar";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { BearArt } from "./BearArt";
@@ -38,8 +37,7 @@ export function NewYearAvatar() {
   // 表示する文字そのものが変わるため、サーバーの出力と一致してから切り替わるフックを使う
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [step, setStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const playing = inView && !paused && !reduced;
+  const playing = inView && !reduced;
 
   useEffect(() => {
     if (!playing) return;
@@ -50,44 +48,36 @@ export function NewYearAvatar() {
   const phrase = reduced ? avatarStillPhrase : avatarPhrases[step % avatarPhrases.length];
 
   return (
-    <>
-      <div
-        ref={ref}
-        className="avatar"
-        data-playing={playing}
-        role="img"
-        aria-label="ハートを抱えた白いくまのアバター。「あけましておめでとう！今年もよろしく！」"
-      >
-        <BearArt beat={step} className="block w-full" />
-        <AnimatePresence mode="wait" initial={false}>
-          <m.span
-            key={phrase}
-            aria-hidden
-            className="avatar__phrase"
-            style={{ fontSize: `${letterSize(phrase)}cqw` }}
-            initial="hidden"
-            animate="shown"
-            exit="gone"
-          >
-            {Array.from(phrase, (letter, index) => (
-              <m.span
-                key={index}
-                custom={index}
-                variants={letterVariants}
-                className={letter === "！" ? "avatar__letter avatar__letter--mark" : "avatar__letter"}
-              >
-                {letter}
-              </m.span>
-            ))}
-          </m.span>
-        </AnimatePresence>
-      </div>
-      {!reduced && (
-        <button type="button" className="avatar__toggle" onClick={() => setPaused((value) => !value)}>
-          {paused ? <Play aria-hidden strokeWidth={1.8} /> : <Pause aria-hidden strokeWidth={1.8} />}
-          {paused ? "動きを再生" : "動きを止める"}
-        </button>
-      )}
-    </>
+    <div
+      ref={ref}
+      className="avatar"
+      data-playing={playing}
+      role="img"
+      aria-label="ハートを抱えた白いくまのアバター。「あけましておめでとう！今年もよろしく！」"
+    >
+      <BearArt beat={step} className="block w-full" />
+      <AnimatePresence mode="wait" initial={false}>
+        <m.span
+          key={phrase}
+          aria-hidden
+          className="avatar__phrase"
+          style={{ fontSize: `${letterSize(phrase)}cqw` }}
+          initial="hidden"
+          animate="shown"
+          exit="gone"
+        >
+          {Array.from(phrase, (letter, index) => (
+            <m.span
+              key={index}
+              custom={index}
+              variants={letterVariants}
+              className={letter === "！" ? "avatar__letter avatar__letter--mark" : "avatar__letter"}
+            >
+              {letter}
+            </m.span>
+          ))}
+        </m.span>
+      </AnimatePresence>
+    </div>
   );
 }

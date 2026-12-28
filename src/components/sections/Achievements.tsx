@@ -23,7 +23,7 @@ export function Achievements() {
               <em className="gold-text inline-block not-italic">確かな成果。</em>
             </>
           }
-          subtitle="CrowdWorksで積み重ねてきた、一年間の挑戦と成果。"
+          subtitle="クラウドワークスで積み重ねてきた、一年間の挑戦と成果。"
           className="max-w-4xl"
         />
 
@@ -66,9 +66,6 @@ export function Achievements() {
 
         <Reveal className="mt-6 lg:mt-8">
           <CrowdWorksPanel />
-          <p className="mt-6 text-sm leading-relaxed text-soft/75">
-            CrowdWorks内のランキングに基づく実績です。メダルは当サイトのために制作したイメージです。
-          </p>
         </Reveal>
       </div>
     </section>
